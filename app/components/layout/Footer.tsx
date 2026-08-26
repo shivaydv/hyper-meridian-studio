@@ -174,14 +174,41 @@ export default function Footer() {
           }}>
             Creative design & engineering studio building high-performance websites, e-commerce stores, custom software, and digital marketing growth engines.
           </p>
-          <p style={{ 
-            fontFamily: "var(--font-body)", 
-            fontSize: "0.75rem", 
-            color: "#888",
-            paddingBottom: "4px" 
-          }}>
-            © {new Date().getFullYear()} Hyper Meridian Studio. All rights reserved.
-          </p>
+          <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", flexWrap: "wrap", gap: 12 }}>
+            <p style={{ 
+              fontFamily: "var(--font-body)", 
+              fontSize: "0.75rem", 
+              color: "#888",
+              paddingBottom: "4px" 
+            }}>
+              © {new Date().getFullYear()} Hyper Meridian Studio. All rights reserved.
+            </p>
+            <button
+              type="button"
+              onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
+              style={{
+                fontFamily: "var(--font-body)",
+                fontSize: "0.75rem",
+                fontWeight: 600,
+                color: "#666",
+                background: "none",
+                border: "none",
+                cursor: "pointer",
+                display: "inline-flex",
+                alignItems: "center",
+                gap: 6,
+                padding: 0,
+                transition: "color 0.2s ease"
+              }}
+              onMouseEnter={(e) => (e.currentTarget.style.color = "#000")}
+              onMouseLeave={(e) => (e.currentTarget.style.color = "#666")}
+            >
+              <span>Back to Top</span>
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                <path d="M12 19V5M5 12l7-7 7 7" />
+              </svg>
+            </button>
+          </div>
         </div>
 
         {/* Right Side: Links Grid */}

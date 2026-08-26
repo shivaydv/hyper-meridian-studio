@@ -1,0 +1,52 @@
+# Hyper Meridian Studio — Full Technical & Studio Documentation
+
+## 1. Studio Identity & Value Proposition
+Hyper Meridian Studio is a premium digital product engineering studio specializing in building fast, beautiful, and high-converting web applications, e-commerce storefronts, and custom software. 
+
+Unlike traditional agencies burdened with layers of management, Hyper Meridian operates as a lean, elite engineering unit led by **Shiva Yadav**. Every line of code and visual component is built for performance, security, and quiet luxury aesthetic excellence.
+
+---
+
+## 2. Founder & Leadership Credentials
+- **Name**: Shiva Yadav
+- **Role**: Founder, Lead Software Architect & UI Engineer
+- **Specializations**: Next.js App Router, React performance optimization, full-stack systems engineering, interactive motion design (GSAP), e-commerce conversion optimization.
+- **Philosophy**: "No corporate jargon — just fast, beautiful websites and software."
+
+---
+
+## 3. Service Breakdown & Technical Architecture
+
+### 3.1 Custom Web Applications & Websites
+- Built with **Next.js (App Router)**, React 19, TypeScript, and Server Components.
+- Optimized for instant first-contentful-paint (FCP) and largest-contentful-paint (LCP).
+- Smooth GSAP animations with zero Flash of Unstyled Content (FOUC).
+- Semantic HTML5, WCAG accessibility compliance, and responsive mobile-first design.
+
+### 3.2 Headless E-Commerce Solutions
+- Custom storefront development connecting Next.js with Shopify Storefront API.
+- Sub-second catalog navigation and instant cart updates.
+- High-converting product detail pages (PDP) and custom checkout integration.
+
+### 3.3 Custom Software Engineering & SaaS MVPs
+- Full-stack web application development for enterprise and early-stage startups.
+- Database design (PostgreSQL, MongoDB), authentication, serverless functions, and cloud infrastructure on AWS & Vercel.
+
+### 3.4 SEO & Performance Engineering
+- Comprehensive JSON-LD structured data schema (Organization, Person, WebSite, Service).
+- Automatic OpenGraph dynamic image generation for rich social sharing.
+- Dynamic XML Sitemaps and Robots configuration.
+
+---
+
+## 4. Engineering Standards & Quality Assurance
+- **Core Web Vitals**: Target 95+ score on mobile and desktop performance across all metrics.
+- **Code Standards**: Strictly typed TypeScript codebase, ESLint compliance, Next.js App Router best practices.
+- **Cross-Browser & Device Compatibility**: Tested across iOS Safari, Android Chrome, Desktop Chrome, Firefox, Edge.
+
+---
+
+## 5. Contact & Booking Information
+- Website: https://hypermeridian.studio
+- Schedule Discovery Call: https://cal.com/hyper-meridian-studio/15min
+- Contact Page: https://hypermeridian.studio/contact

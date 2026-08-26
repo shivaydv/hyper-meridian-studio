@@ -1,0 +1,165 @@
+{
+  "studioName": "Hyper Meridian Studio",
+  "domain": "hypermeridian.studio",
+  "siteUrl": "https://hypermeridian.studio",
+  "email": "hypermeridianstudio@gmail.com",
+  "calLink": "https://cal.com/hyper-meridian-studio/30min",
+  "socials": {
+    "instagram": "https://instagram.com/hypermeridianstudio"
+  },
+  "hero": {
+    "badgeText": "Available for new projects",
+    "headline": "We build brands, not just websites.",
+    "subhead": "No corporate jargon—just beautiful, fast websites and apps. We help ambitious companies build premium digital experiences that stand out.",
+    "carouselImages": [
+      "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?q=80&w=1200",
+      "https://images.unsplash.com/photo-1551288049-bebda4e38f71?q=80&w=800",
+      "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?q=80&w=1200",
+      "https://images.unsplash.com/photo-1544816155-12df9643f363?q=80&w=800",
+      "https://images.unsplash.com/photo-1555774698-0b77e0d5fac6?q=80&w=800"
+    ]
+  },
+  "selectedWork": [
+    {
+      "id": "aura-skincare",
+      "name": "Aura Skincare",
+      "category": "E-Commerce",
+      "image": "https://images.unsplash.com/photo-1556228578-0d85b1a4d571?q=80&w=1200",
+      "year": "2024",
+      "description": "A high-conversion Shopify storefront.",
+      "liveUrl": "https://auraskincare.com",
+      "hasCaseStudy": true,
+      "caseStudy": {
+        "client": "Aura Labs Inc.",
+        "role": "Brand Design & Headless E-Commerce",
+        "overview": "Aura Skincare is a luxury botanical skincare brand seeking a high-converting digital storefront that reflects their clean, minimal aesthetic.",
+        "challenge": "Legacy monolithic platform caused slow mobile load times (>4.2s), low checkout conversion rates, and rigid design limitations.",
+        "solution": "We architected a custom headless e-commerce platform using Next.js, Shopify Storefront API, and Tailwind CSS, coupled with micro-animations for product discovery.",
+        "techStack": ["Next.js", "Shopify API", "Tailwind CSS", "GSAP", "TypeScript"],
+        "stats": [
+          { "label": "Lighthouse Speed", "value": "99/100" },
+          { "label": "Mobile Conversion", "value": "+140%" },
+          { "label": "Avg. Order Value", "value": "+28%" }
+        ],
+        "gallery": [
+          "https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?q=80&w=1200",
+          "https://images.unsplash.com/photo-1526947425960-945c6e72858f?q=80&w=1200"
+        ]
+      }
+    },
+    {
+      "id": "nexus-fintech",
+      "name": "Nexus FinTech",
+      "category": "Software",
+      "image": "https://images.unsplash.com/photo-1551288049-bebda4e38f71?q=80&w=1200",
+      "year": "2024",
+      "description": "Secure, scalable financial dashboard.",
+      "liveUrl": "https://nexusfintech.io",
+      "hasCaseStudy": true,
+      "caseStudy": {
+        "client": "Nexus Global Tech",
+        "role": "UI/UX & Web Application Architecture",
+        "overview": "Nexus FinTech provides real-time portfolio analytics and liquidity management for modern financial institutions.",
+        "challenge": "Complex financial data streams were overwhelming users, leading to high onboarding drop-offs and unintuitive navigation.",
+        "solution": "Designed a high-density, dark-mode visual interface with real-time WebSocket data visualizations and clean modular dashboards.",
+        "techStack": ["Next.js", "React", "Tailwind CSS", "ChartJS", "WebSockets"],
+        "stats": [
+          { "label": "Active Users", "value": "50K+" },
+          { "label": "Data Latency", "value": "<50ms" },
+          { "label": "User Engagement", "value": "+210%" }
+        ]
+      }
+    },
+    {
+      "id": "lumina-global",
+      "name": "Lumina Global",
+      "category": "Web Platform",
+      "image": "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?q=80&w=1600",
+      "year": "2023",
+      "description": "Corporate website redesign.",
+      "liveUrl": "https://luminaglobal.com",
+      "hasCaseStudy": true,
+      "caseStudy": {
+        "client": "Lumina Group",
+        "role": "Corporate Strategy & Digital Web Platform",
+        "overview": "Lumina Global is an international renewable energy firm operating across North America and Europe.",
+        "challenge": "Their web presence lacked modern authority and failed to communicate their sustainability milestones to global investors.",
+        "solution": "Built an interactive, multi-region web platform with immersive scroll storytelling, dynamic ESG reports, and seamless internationalization.",
+        "techStack": ["Next.js", "Tailwind CSS", "GSAP ScrollTrigger", "Vercel"],
+        "stats": [
+          { "label": "Investor Inquiries", "value": "+85%" },
+          { "label": "Global Load Time", "value": "0.6s" }
+        ]
+      }
+    },
+    {
+      "id": "velox-motion",
+      "name": "Velox Motion",
+      "category": "Brand Strategy",
+      "image": "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?q=80&w=1200",
+      "year": "2024",
+      "description": "Identity and 3D web experience.",
+      "liveUrl": "https://veloxmotion.design",
+      "hasCaseStudy": true,
+      "caseStudy": {
+        "video": "https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4",
+        "client": "Velox Studios",
+        "role": "3D Motion & Interactive Brand Identity",
+        "overview": "Velox Motion produces cinematic visual effects and motion design for top-tier entertainment franchises.",
+        "challenge": "Needed a portfolio that felt as groundbreaking as their visual effects without sacrificing load speed or mobile responsiveness.",
+        "solution": "Engineered a lightweight WebGL/GSAP interactive showcase with smooth page transitions and video reel integration.",
+        "techStack": ["Three.js", "GSAP", "Next.js", "Tailwind CSS"],
+        "stats": [
+          { "label": "Page Impressions", "value": "1.2M" },
+          { "label": "Award Nominations", "value": "4 Site of the Day" }
+        ]
+      }
+    }
+  ],
+  "services": [
+    {
+      "number": "1",
+      "title": "Brand Identity",
+      "desc": "Distinctive brand identities built to give ambitious businesses a clear voice, visual character, and memorable presence.",
+      "items": [
+        "Brand Strategy & Positioning",
+        "Visual Identity Systems",
+        "Art Direction & Typography",
+        "Brand Guidelines"
+      ]
+    },
+    {
+      "number": "2",
+      "title": "Website Design & Development",
+      "desc": "High-performance websites that combine thoughtful design, storytelling, motion, and technology into one seamless experience.",
+      "items": [
+        "Creative UI/UX & Web Design",
+        "Next.js & High-Performance Development",
+        "Motion & Interactive Experiences",
+        "Technical SEO & Performance"
+      ]
+    },
+    {
+      "number": "3",
+      "title": "E-Commerce Experiences",
+      "desc": "Premium e-commerce experiences designed to make products easier to discover, brands easier to trust, and buying easier to complete.",
+      "items": [
+        "Shopify & Headless Commerce",
+        "E-Commerce UX & Design",
+        "Product & Collection Experiences",
+        "Conversion & Performance Optimization"
+      ]
+    },
+    {
+      "number": "4",
+      "title": "Digital Experiences",
+      "desc": "Immersive digital experiences using motion, interaction, and 3D to make brands feel alive across every touchpoint.",
+      "items": [
+        "Scroll-Based Storytelling",
+        "3D & Interactive Experiences",
+        "Motion Design & Micro-Interactions",
+        "Creative Development"
+      ]
+    }
+  ]
+}

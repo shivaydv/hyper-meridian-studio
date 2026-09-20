@@ -16,17 +16,38 @@ export default function Services() {
 
   const [activeIndex, setActiveIndex] = useState(0);
 
+  // Ensure activeIndex is reset to 0 whenever navigating directly to #services
+  useEffect(() => {
+    const checkHash = () => {
+      if (window.location.hash === "#services") {
+        setActiveIndex(0);
+      }
+    };
+    checkHash();
+    window.addEventListener("hashchange", checkHash);
+    return () => window.removeEventListener("hashchange", checkHash);
+  }, []);
+
   // Setup ScrollTrigger for each service row
   useEffect(() => {
-
-
     const ctx = gsap.context(() => {
+      // Pin/guarantee activeIndex is 0 when entering the services section from top
+      if (sectionRef.current) {
+        ScrollTrigger.create({
+          trigger: sectionRef.current,
+          start: "top 85%",
+          end: "top 10%",
+          onEnter: () => setActiveIndex(0),
+          onEnterBack: () => setActiveIndex(0),
+        });
+      }
+
       const rows = sectionRef.current?.querySelectorAll(".service-scroll-row");
       rows?.forEach((row, idx) => {
         ScrollTrigger.create({
           trigger: row,
-          start: "top 75%",
-          end: "bottom 75%",
+          start: "top 42%",
+          end: "bottom 42%",
           onEnter: () => setActiveIndex(idx),
           onEnterBack: () => setActiveIndex(idx),
         });
@@ -38,7 +59,7 @@ export default function Services() {
             { y: 25, opacity: 0 },
             { 
               y: 0, opacity: 1, duration: 1.2, stagger: 0.1, ease: "power2.out",
-              scrollTrigger: { trigger: row, start: "top 75%" }
+              scrollTrigger: { trigger: row, start: "top 85%" }
             }
           );
         }
@@ -76,6 +97,7 @@ export default function Services() {
         backgroundColor: "var(--color-white)",
         color: "var(--color-black)",
         boxSizing: "border-box",
+        scrollMarginTop: "90px",
       }}
     >
       <div
@@ -262,7 +284,7 @@ export default function Services() {
                     display: "block",
                     marginBottom: 16
                   }}>
-                    0{service.number}
+                    {service.number.length === 1 ? `0${service.number}` : service.number}
                   </span>
                 </div>
 

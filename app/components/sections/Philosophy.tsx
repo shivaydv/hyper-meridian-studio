@@ -62,7 +62,7 @@ export default function Philosophy() {
   }, []);
 
   return (
-    <section ref={sectionRef} id="about" style={{ padding: "clamp(60px, 10vw, 140px) 0", backgroundColor: "var(--color-white)", color: "var(--color-black)" }}>
+    <section ref={sectionRef} id="about" style={{ padding: "clamp(60px, 10vw, 140px) 0", backgroundColor: "var(--color-white)", color: "var(--color-black)", scrollMarginTop: "90px" }}>
       <div className="container" style={{ padding: "0 clamp(24px, 4vw, 80px)", maxWidth: "1440px", margin: "0 auto" }}>
         
         {/* ── SECTION HEADER BLOCK ── */}

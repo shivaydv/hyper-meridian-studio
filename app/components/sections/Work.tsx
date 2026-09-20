@@ -10,6 +10,7 @@ export interface Project {
   id?: string;
   name: string;
   category: string;
+  categories?: string[];
   image: string;
   video?: string;
   year?: string;
@@ -19,7 +20,8 @@ export interface Project {
   caseStudy?: any;
 }
 
-const PROJECTS: Project[] = config.selectedWork;
+const rawProjects = (((config as any).projects || (config as any).allProjects || (config as any).selectedWork || []) as Project[]);
+const PROJECTS: Project[] = rawProjects.filter((p: any) => p.featured);
 
 export default function Work() {
   const sectionRef = useRef<HTMLElement>(null);
@@ -52,32 +54,15 @@ export default function Work() {
       // Entrance animation for the grid cards
       gsap.utils.toArray(".project-card").forEach((card: any) => {
         gsap.fromTo(card,
-          { y: 80, opacity: 0 },
+          { y: 32, opacity: 0 },
           {
             y: 0,
             opacity: 1,
-            duration: 1.2,
-            ease: "power3.out",
+            duration: 0.9,
+            ease: "power2.out",
             scrollTrigger: {
               trigger: card,
-              start: "top 85%",
-            }
-          }
-        );
-      });
-
-      // Immersive Parallax Effect for Images
-      gsap.utils.toArray(".img-parallax-inner").forEach((inner: any) => {
-        gsap.fromTo(inner, 
-          { yPercent: -15 }, // Start slightly pulled up
-          {
-            yPercent: 15, // Slide down as you scroll
-            ease: "none",
-            scrollTrigger: {
-              trigger: inner.parentElement,
-              start: "top bottom",
-              end: "bottom top",
-              scrub: 1.2, // Smooth scrubbing
+              start: "top 88%",
             }
           }
         );
@@ -95,6 +80,7 @@ export default function Work() {
         backgroundColor: "var(--color-white)", // Clean white background
         color: "var(--color-black)",
         position: "relative",
+        scrollMarginTop: "90px",
       }}
     >
       <div className="container" style={{ padding: "clamp(60px, 10vw, 120px) clamp(24px, 4vw, 80px)", maxWidth: "1440px", margin: "0 auto" }}>
@@ -137,7 +123,7 @@ export default function Work() {
             display: "grid", 
             gridTemplateColumns: "repeat(2, 1fr)", // Strict 2 columns
             columnGap: "clamp(40px, 5vw, 60px)",
-            rowGap: "100px", // Generous breathing room
+            rowGap: "90px", // Generous breathing room
           }}
         >
           {PROJECTS.map((project, index) => {
@@ -159,49 +145,64 @@ export default function Work() {
                 {...extraProps}
                 className="project-card group cursor-pointer"
                 style={{
-                  marginTop: isRightColumn ? "80px" : "0px", // Stagger
+                  marginTop: isRightColumn ? "60px" : "0px", // Stagger
                   display: "flex",
                   flexDirection: "column",
                   textDecoration: "none",
                   color: "inherit",
                 }}
               >
-                {/* Image Frame with Aspect Ratio */}
+                {/* Image / Video Frame with Exact 16/9 Proportion Matching Screenshots */}
                 <div 
                   className="img-frame"
                   style={{
                     width: "100%",
-                    aspectRatio: "4 / 3.2", // Very pleasing, slightly wide aspect ratio
+                    aspectRatio: "16 / 9", // Exact match to 16:9 website screenshots
                     position: "relative",
                     overflow: "hidden",
                     borderRadius: "16px",
-                    backgroundColor: "#f5f5f5",
-                    marginBottom: "24px"
+                    backgroundColor: "#0d0d0d",
+                    border: "1px solid rgba(0, 0, 0, 0.08)",
+                    boxShadow: "0 8px 24px -8px rgba(0, 0, 0, 0.05)",
+                    marginBottom: "24px",
+                    transition: "border-color 0.35s ease, box-shadow 0.35s ease",
+                    willChange: "border-color, box-shadow",
                   }}
                 >
-                  <div 
-                    className="img-parallax-inner"
-                    style={{
-                      position: "absolute",
-                      top: "-15%",
-                      left: 0,
-                      width: "100%",
-                      height: "130%", // Crucial for parallax room
-                      willChange: "transform"
-                    }}
-                  >
+                  {project.video ? (
+                    <video
+                      src={project.video}
+                      autoPlay
+                      loop
+                      muted
+                      // @ts-ignore
+                      defaultMuted
+                      playsInline
+                      preload="auto"
+                      poster={project.image || undefined}
+                      className="card-image"
+                      style={{
+                        width: "100%",
+                        height: "100%",
+                        objectFit: "contain",
+                        objectPosition: "center",
+                        display: "block",
+                      }}
+                    />
+                  ) : (
                     <Image
-                      src={project.image}
+                      src={project.image || "/projects/amar mahal.png"}
                       alt={project.name}
                       fill
+                      unoptimized
                       className="card-image"
                       sizes="(max-width: 768px) 100vw, 50vw"
                       style={{
-                        objectFit: "cover",
-                        transition: "transform 0.8s cubic-bezier(0.16, 1, 0.3, 1)",
+                        objectFit: "contain",
+                        objectPosition: "center",
                       }}
                     />
-                  </div>
+                  )}
                 </div>
 
                 {/* Typography (Outside the image for perfect legibility) */}
@@ -218,7 +219,7 @@ export default function Work() {
                           letterSpacing: "0.06em"
                         }}
                       >
-                        {project.category}
+                        {project.categories?.[0] || project.category}
                       </span>
                       <span style={{ fontSize: "0.8rem", color: "#999" }}>•</span>
                       <span style={{ fontSize: "0.85rem", color: "#666", fontFamily: "var(--font-body)", fontWeight: 500 }}>
@@ -244,7 +245,7 @@ export default function Work() {
                       color: "#666",
                       margin: 0,
                       lineHeight: 1.5,
-                      maxWidth: "280px"
+                      maxWidth: "340px"
                     }}>
                       {project.description}
                     </p>
@@ -261,7 +262,9 @@ export default function Work() {
                       display: "flex",
                       alignItems: "center",
                       justifyContent: "center",
-                      transition: "all 0.4s cubic-bezier(0.16, 1, 0.3, 1)",
+                      transition: "background-color 0.35s ease, color 0.35s ease, border-color 0.35s ease, transform 0.35s cubic-bezier(0.16, 1, 0.3, 1)",
+                      flexShrink: 0,
+                      willChange: "transform, background-color",
                     }}
                   >
                     <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
@@ -273,17 +276,82 @@ export default function Work() {
             );
           })}
         </div>
+
+        {/* ── SUBTLE & MINIMAL VIEW ALL PROJECTS LINK ── */}
+        <div 
+          style={{ 
+            display: "flex", 
+            justifyContent: "center", 
+            marginTop: "70px",
+            textAlign: "center"
+          }}
+        >
+          <Link
+            href="/work"
+            className="explore-subtle-link group"
+            style={{
+              display: "inline-flex",
+              alignItems: "center",
+              gap: "10px",
+              padding: "12px 28px",
+              borderRadius: "999px",
+              fontFamily: "var(--font-body)",
+              fontSize: "0.78rem",
+              fontWeight: 600,
+              textTransform: "uppercase",
+              letterSpacing: "0.08em",
+              textDecoration: "none",
+              boxShadow: "0 4px 14px rgba(0,0,0,0.08)",
+            }}
+          >
+            <span>Explore All Projects (07)</span>
+            <span 
+              className="arrow-icon"
+              style={{ 
+                display: "inline-flex",
+                transition: "transform 0.25s ease" 
+              }}
+            >
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                <path d="M5 12h14M12 5l7 7-7 7" />
+              </svg>
+            </span>
+          </Link>
+        </div>
       </div>
 
       <style jsx>{`
-        .project-card:hover .card-image {
-          transform: scale(1.06); 
+        .project-card:hover .img-frame {
+          border-color: rgba(0, 0, 0, 0.22);
+          box-shadow: 0 16px 36px -10px rgba(0, 0, 0, 0.12);
         }
         .project-card:hover .arrow-btn {
           background-color: var(--color-black);
           color: var(--color-white);
           border-color: var(--color-black);
-          transform: scale(1.1) rotate(-45deg);
+          transform: rotate(-45deg);
+        }
+
+        .explore-subtle-link:hover {
+          background-color: var(--color-red) !important;
+          border-color: var(--color-red) !important;
+          color: #ffffff !important;
+          transform: translateY(-2px);
+          box-shadow: 0 6px 20px rgba(227, 6, 19, 0.28) !important;
+        }
+        .explore-subtle-link:hover .arrow-icon {
+          transform: translateX(4px);
+        }
+
+        .project-card {
+          will-change: transform, opacity;
+        }
+
+        .img-frame {
+          transform: translateZ(0);
+          -webkit-transform: translateZ(0);
+          backface-visibility: hidden;
+          -webkit-backface-visibility: hidden;
         }
 
         /* Mobile overrides */
@@ -296,7 +364,7 @@ export default function Work() {
             margin-top: 0 !important; /* Remove stagger on mobile */
           }
           .img-frame {
-            aspect-ratio: 4 / 3.5 !important;
+            aspect-ratio: 16 / 9 !important;
           }
         }
       `}</style>

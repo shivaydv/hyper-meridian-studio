@@ -19,6 +19,7 @@ export default function SmoothScroll({ children }: { children: React.ReactNode }
     });
 
     lenisRef.current = lenis;
+    (window as any).__lenis = lenis;
 
     // Connect Lenis scroll updates to GSAP ScrollTrigger
     lenis.on("scroll", ScrollTrigger.update);
@@ -30,7 +31,31 @@ export default function SmoothScroll({ children }: { children: React.ReactNode }
     gsap.ticker.add(tickerCallback);
     gsap.ticker.lagSmoothing(0);
 
+    // Smooth scroll to hash if present in URL (e.g. cross-page navigation to /#services)
+    const scrollToHash = (hash: string, delay = 150) => {
+      setTimeout(() => {
+        const target = document.querySelector(hash);
+        if (target) {
+          lenis.scrollTo(target as HTMLElement, { offset: -40, duration: 1.2 });
+        }
+      }, delay);
+    };
+
+    if (window.location.hash) {
+      scrollToHash(window.location.hash, 250);
+    }
+
+    const handleHashChange = () => {
+      if (window.location.hash) {
+        scrollToHash(window.location.hash, 50);
+      }
+    };
+
+    window.addEventListener("hashchange", handleHashChange);
+
     return () => {
+      window.removeEventListener("hashchange", handleHashChange);
+      delete (window as any).__lenis;
       lenis.destroy();
       gsap.ticker.remove(tickerCallback);
     };

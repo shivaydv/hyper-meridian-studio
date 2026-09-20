@@ -37,8 +37,8 @@ export const viewport: Viewport = {
 export const metadata: Metadata = {
   metadataBase: new URL("https://hypermeridian.studio"),
   title: {
-    default: "Hyper Meridian Studio | Next.js Development, E-Commerce & Custom Software by Shiva Yadav",
-    template: "%s | Hyper Meridian Studio",
+    default: "Hyper Meridian Studio",
+    template: "%s — Hyper Meridian Studio",
   },
   description:
     "Hyper Meridian Studio is a high-performance digital product studio founded by Shiva Yadav. We design and engineer high-converting Next.js web applications, headless e-commerce storefronts, custom software platforms, and digital growth engines.",

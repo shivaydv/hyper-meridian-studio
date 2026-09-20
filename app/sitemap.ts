@@ -5,7 +5,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = config.siteUrl;
   const lastModified = new Date();
 
-  const caseStudyUrls = config.selectedWork
+  const allProjects = (((config as any).projects || (config as any).allProjects || (config as any).selectedWork || []) as Array<{ id: string; hasCaseStudy?: boolean }>);
+  const caseStudyUrls = allProjects
     .filter((project) => project.hasCaseStudy)
     .map((project) => ({
       url: `${baseUrl}/work/${project.id}`,
@@ -20,6 +21,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       lastModified,
       changeFrequency: "weekly",
       priority: 1.0,
+    },
+    {
+      url: `${baseUrl}/work`,
+      lastModified,
+      changeFrequency: "weekly",
+      priority: 0.95,
     },
     {
       url: `${baseUrl}/contact`,

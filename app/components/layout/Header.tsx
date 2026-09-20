@@ -6,7 +6,7 @@ import Logo from "../ui/Logo";
 import Link from "next/link";
 
 const NAV_LINKS = [
-  { label: "Our Works", href: "/#work" },
+  { label: "Our Works", href: "/work" },
   { label: "Services", href: "/#services" },
   { label: "About Studio", href: "/#about" },
 ];
@@ -28,17 +28,31 @@ export default function Header() {
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
-  // Snappy entrance animation on page load
-  useEffect(() => {
-    if (!headerRef.current) return;
-    gsap.to(headerRef.current, {
-      y: 0,
-      opacity: 1,
-      duration: 0.7,
-      delay: 0.05,
-      ease: "power4.out",
-    });
-  }, []);
+  const handleNavClick = (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
+    if (href.startsWith("/#")) {
+      const hash = href.replace("/", ""); // e.g. "#services"
+      const isHomePage = typeof window !== "undefined" && window.location.pathname === "/";
+
+      if (isHomePage) {
+        e.preventDefault();
+        const target = document.querySelector(hash);
+        if (target) {
+          if ((window as any).__lenis) {
+            (window as any).__lenis.scrollTo(target, { offset: -40, duration: 1.2 });
+          } else {
+            const top = target.getBoundingClientRect().top + window.scrollY - 40;
+            window.scrollTo({ top, behavior: "smooth" });
+          }
+          window.history.pushState(null, "", hash);
+        }
+        setMenuOpen(false);
+      } else {
+        setMenuOpen(false);
+      }
+    } else {
+      setMenuOpen(false);
+    }
+  };
 
   return (
     <>
@@ -84,8 +98,8 @@ export default function Header() {
 
             transition: "all 0.75s cubic-bezier(0.22, 1, 0.36, 1)",
             boxSizing: "border-box",
-            opacity: 0,
-            transform: "translateY(-20px)",
+            opacity: 1,
+            transform: "none",
             willChange: "transform, opacity, width, max-width, padding, background-color",
           }}
         >
@@ -118,6 +132,7 @@ export default function Header() {
                 <Link
                   key={link.label}
                   href={link.href}
+                  onClick={(e) => handleNavClick(e, link.href)}
                   className="nav-link"
                   style={{
                     fontFamily: "var(--font-body)",
@@ -136,20 +151,17 @@ export default function Header() {
               ))}
               <Link
                 href="/contact"
-                className="btn-primary"
+                className="btn-primary header-cta-btn"
                 style={{
                   padding: heroFinished ? "8px 18px" : "10px 22px",
                   fontSize: heroFinished ? "0.68rem" : "0.72rem",
                   fontWeight: 600,
                   borderRadius: 40,
-                  backgroundColor: "var(--color-black)",
-                  color: "var(--color-white)",
                   textDecoration: "none",
                   marginLeft: 4,
                   textTransform: "uppercase",
                   letterSpacing: "0.05em",
                   boxShadow: "none",
-                  transition: "all 0.5s ease",
                 }}
               >
                 Let's Talk
@@ -175,7 +187,7 @@ export default function Header() {
                   key={link.label}
                   href={link.href}
                   className="mobile-nav-link"
-                  onClick={() => setMenuOpen(false)}
+                  onClick={(e) => handleNavClick(e, link.href)}
                 >
                   {link.label}
                 </Link>
@@ -386,7 +398,25 @@ export default function Header() {
             display: inline-block !important;
             align-self: flex-start !important;
             margin-left: 4px !important;
+            transition: all 0.25s ease !important;
           }
+
+          .header-cta-btn:hover,
+          .mobile-cta-btn:hover {
+            background-color: var(--color-red) !important;
+            border-color: var(--color-red) !important;
+            color: var(--color-white) !important;
+            transform: translateY(-2px) !important;
+            box-shadow: 0 4px 16px rgba(227, 6, 19, 0.28) !important;
+          }
+        }
+
+        .header-cta-btn:hover {
+          background-color: var(--color-red) !important;
+          border-color: var(--color-red) !important;
+          color: var(--color-white) !important;
+          transform: translateY(-2px);
+          box-shadow: 0 4px 16px rgba(227, 6, 19, 0.28);
         }
       `}</style>
     </>

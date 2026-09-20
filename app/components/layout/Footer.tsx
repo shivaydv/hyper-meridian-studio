@@ -218,7 +218,7 @@ export default function Footer() {
           <div style={{ display: "flex", flexDirection: "column", gap: 16 }}>
             <h4 style={{ fontFamily: "var(--font-heading)", fontSize: "0.85rem", fontWeight: 700, color: "rgba(0,0,0,0.4)", marginBottom: 8, textTransform: "uppercase", letterSpacing: "0.05em" }}>Company</h4>
             <Link href="/#about" className="footer-link">About Studio</Link>
-            <Link href="/#work" className="footer-link">Case Studies</Link>
+            <Link href="/work" className="footer-link">Case Studies</Link>
             <Link href="/contact" className="footer-link">Contact Us</Link>
           </div>
 

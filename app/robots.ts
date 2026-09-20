@@ -1,8 +1,9 @@
 import { MetadataRoute } from "next";
+import config from "@/config.json";
+
 
 export default function robots(): MetadataRoute.Robots {
-  const baseUrl = "https://hypermeridian.studio";
-
+  const baseUrl = `https://${config.siteUrl}` || "http://localhost:3000";
   return {
     rules: [
       {

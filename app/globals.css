@@ -374,11 +374,34 @@ body {
   transition: all 0.3s ease;
 }
 
-.btn-primary:hover {
-  background-color: transparent;
-  color: var(--color-black);
-  transform: translateY(-2px);
-  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+/* ─── Studio Action Buttons (Solid Black -> Full Solid Red on Hover) ─── */
+.btn-primary,
+.header-cta-btn,
+.mobile-cta-btn,
+.primary-pill-btn,
+.explore-subtle-link,
+.subtle-contact-pill {
+  background-color: var(--color-black) !important;
+  color: var(--color-white) !important;
+  border: 1px solid var(--color-black) !important;
+  transition: all 0.25s ease !important;
+}
+
+.btn-primary:hover,
+.header-cta-btn:hover,
+.mobile-cta-btn:hover,
+.primary-pill-btn:hover,
+.explore-subtle-link:hover,
+.subtle-contact-pill:hover {
+  background-color: var(--color-red) !important;
+  border-color: var(--color-red) !important;
+  color: #ffffff !important;
+  transform: translateY(-2px) !important;
+  box-shadow: 0 6px 20px rgba(227, 6, 19, 0.3) !important;
+}
+
+.explore-subtle-link:hover .arrow-icon {
+  transform: translateX(4px);
 }
 
 .btn-outline {
@@ -484,9 +507,11 @@ body {
 }
 
 .footer-btn:hover {
-  background-color: var(--color-black);
+  background-color: var(--color-red);
   color: var(--color-white);
-  border-color: var(--color-black);
+  border-color: var(--color-red);
+  box-shadow: 0 4px 16px rgba(227, 6, 19, 0.25);
+  transform: translateY(-2px);
 }
 
 .footer-btn span {

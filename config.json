@@ -1,7 +1,8 @@
 {
+  "$schema": "./config.schema.json",
   "studioName": "Hyper Meridian Studio",
   "domain": "hypermeridianstudio.vercel.app",
-  "siteUrl": "https://hypermeridian.studio",
+  "siteUrl": "hypermeridianstudio.vercel.app",
   "email": "hypermeridianstudio@gmail.com",
   "calLink": "https://cal.com/shivaydv/hypermeridianstudio",
   "socials": {
@@ -12,154 +13,220 @@
     "headline": "We build brands, not just websites.",
     "subhead": "No corporate jargon—just beautiful, fast websites and apps. We help ambitious companies build premium digital experiences that stand out.",
     "carouselImages": [
-      "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?q=80&w=1200",
-      "https://images.unsplash.com/photo-1551288049-bebda4e38f71?q=80&w=800",
-      "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?q=80&w=1200",
-      "https://images.unsplash.com/photo-1544816155-12df9643f363?q=80&w=800",
-      "https://images.unsplash.com/photo-1555774698-0b77e0d5fac6?q=80&w=800"
+      "/projects/amar/amar mahal.png",
+      "/projects/ultra genz.png",
+      "/projects/vyomtics.png",
+      "/projects/endorsy.png",
+      "/projects/dev axioms.png",
+      "/projects/zed ui.png"
     ]
   },
-  "selectedWork": [
+  "projects": [
     {
-      "id": "aura-skincare",
-      "name": "Aura Skincare",
+      "id": "amar-mahal",
+      "name": "Amar Mahal",
+      "category": "Hotels & Hospitality",
+      "categories": ["Hotels & Hospitality", "Digitial Experience"],
+      "image": "/projects/amar/amar mahal.png",
+      "year": "2024",
+      "featured": true,
+      "description": "Heritage palace & luxury sanctuary booking experience.",
+      "liveUrl": "https://amar-mahal.vercel.app",
+      "hasCaseStudy": true,
+      "role": "Web Design & Development",
+      "client": "Amar Mahal Palace",
+      "gallery": [
+        {
+          "type": "image",
+          "url": "/projects/amar/amar2.png",
+          "title": "Royal Palace Exterior",
+          "fullWidth": false
+        },
+        {
+          "type": "image",
+          "url": "/projects/amar/amar4.png",
+          "title": "Day at Amar Mahal"
+        },
+        {
+          "type": "image",
+          "url": "/projects/amar/amar5.png",
+          "title": "Palace Exterior"
+        },
+        {
+          "type": "image",
+          "url": "/projects/amar/amar3.png",
+          "title": "Stay Options",
+          "fullWidth": true
+        }
+      ]
+    },
+    {
+      "id": "ultragenz",
+      "name": "UltraGenZ",
       "category": "E-Commerce",
-      "image": "https://images.unsplash.com/photo-1556228578-0d85b1a4d571?q=80&w=1200",
+      "categories": ["E-Commerce", "Shopify"],
+      "image": "/projects/ultra genz.png",
       "year": "2024",
-      "description": "A high-conversion Shopify storefront.",
-      "liveUrl": "https://auraskincare.com",
+      "featured": true,
+      "description": "Heavyweight 480GSM streetwear archive & drop storefront.",
+      "liveUrl": "https://ultragenz.vercel.app",
       "hasCaseStudy": true,
-      "caseStudy": {
-        "client": "Aura Labs Inc.",
-        "role": "Brand Design & Headless E-Commerce",
-        "overview": "Aura Skincare is a luxury botanical skincare brand seeking a high-converting digital storefront that reflects their clean, minimal aesthetic.",
-        "challenge": "Legacy monolithic platform caused slow mobile load times (>4.2s), low checkout conversion rates, and rigid design limitations.",
-        "solution": "We architected a custom headless e-commerce platform using Next.js, Shopify Storefront API, and Tailwind CSS, coupled with micro-animations for product discovery.",
-        "techStack": ["Next.js", "Shopify API", "Tailwind CSS", "GSAP", "TypeScript"],
-        "stats": [
-          { "label": "Lighthouse Speed", "value": "99/100" },
-          { "label": "Mobile Conversion", "value": "+140%" },
-          { "label": "Avg. Order Value", "value": "+28%" }
-        ],
-        "gallery": [
-          "https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?q=80&w=1200",
-          "https://images.unsplash.com/photo-1526947425960-945c6e72858f?q=80&w=1200"
-        ]
-      }
+      "role": "Headless E-Commerce & Art Direction",
+      "client": "UltraGenZ"
     },
     {
-      "id": "nexus-fintech",
-      "name": "Nexus FinTech",
-      "category": "Software",
-      "image": "https://images.unsplash.com/photo-1551288049-bebda4e38f71?q=80&w=1200",
+      "id": "vyomtics",
+      "name": "Vyomtics",
+      "category": "E-Commerce",
+      "categories": ["E-Commerce"],
+      "image": "/projects/vyomtics.png",
       "year": "2024",
-      "description": "Secure, scalable financial dashboard.",
-      "liveUrl": "https://nexusfintech.io",
+      "featured": true,
+      "description": "Drone hardware, robotics kits & enterprise STEM lab portal.",
+      "liveUrl": "https://vyomtics.com",
       "hasCaseStudy": true,
-      "caseStudy": {
-        "client": "Nexus Global Tech",
-        "role": "UI/UX & Web Application Architecture",
-        "overview": "Nexus FinTech provides real-time portfolio analytics and liquidity management for modern financial institutions.",
-        "challenge": "Complex financial data streams were overwhelming users, leading to high onboarding drop-offs and unintuitive navigation.",
-        "solution": "Designed a high-density, dark-mode visual interface with real-time WebSocket data visualizations and clean modular dashboards.",
-        "techStack": ["Next.js", "React", "Tailwind CSS", "ChartJS", "WebSockets"],
-        "stats": [
-          { "label": "Active Users", "value": "50K+" },
-          { "label": "Data Latency", "value": "<50ms" },
-          { "label": "User Engagement", "value": "+210%" }
-        ]
-      }
+      "role": "Parametric Catalog & Enterprise Portal",
+      "client": "Vyomtix NL Enterprises",
+      "gallery": [
+        {
+          "type": "image",
+          "url": "/projects/vyom/vom3.png",
+          "fullWidth": true
+        },
+        {
+          "type": "image",
+          "url": "/projects/vyom/vom2.png"
+        },
+        {
+          "type": "image",
+          "url": "/projects/vyom/vom4.png",
+          "fullWidth": false
+        }
+      ]
     },
     {
-      "id": "lumina-global",
-      "name": "Lumina Global",
-      "category": "Web Platform",
-      "image": "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?q=80&w=1600",
-      "year": "2023",
-      "description": "Corporate website redesign.",
-      "liveUrl": "https://luminaglobal.com",
+      "id": "endorsy",
+      "name": "Endorsy",
+      "category": "SaaS",
+      "categories": ["SaaS", "Landing Page"],
+      "image": "/projects/endorsy.png",
+      "year": "2024",
+      "featured": true,
+      "description": "Social proof engine and testimonial collection widgets.",
+      "liveUrl": "https://endorsy.in",
       "hasCaseStudy": true,
-      "caseStudy": {
-        "client": "Lumina Group",
-        "role": "Corporate Strategy & Digital Web Platform",
-        "overview": "Lumina Global is an international renewable energy firm operating across North America and Europe.",
-        "challenge": "Their web presence lacked modern authority and failed to communicate their sustainability milestones to global investors.",
-        "solution": "Built an interactive, multi-region web platform with immersive scroll storytelling, dynamic ESG reports, and seamless internationalization.",
-        "techStack": ["Next.js", "Tailwind CSS", "GSAP ScrollTrigger", "Vercel"],
-        "stats": [
-          { "label": "Investor Inquiries", "value": "+85%" },
-          { "label": "Global Load Time", "value": "0.6s" }
-        ]
-      }
+      "role": "Product Design & Web Application",
+      "client": "Endorsy Inc."
     },
     {
-      "id": "velox-motion",
-      "name": "Velox Motion",
-      "category": "Brand Strategy",
-      "image": "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?q=80&w=1200",
+      "id": "ikutsi",
+      "name": "Ikutsi",
+      "category": "E-Commerce",
+      "categories": ["Shopify", "E-Commerce"],
+      "image": "/projects/ikutsi.png",
+      "video": "/projects/ikutsi.mp4",
       "year": "2024",
-      "description": "Identity and 3D web experience.",
-      "liveUrl": "https://veloxmotion.design",
+      "featured": false,
+      "description": "Motion-led lifestyle commerce flagship and high-conversion storefront.",
+      "liveUrl": "https://ikutsi.in",
       "hasCaseStudy": true,
-      "caseStudy": {
-        "video": "https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4",
-        "client": "Velox Studios",
-        "role": "3D Motion & Interactive Brand Identity",
-        "overview": "Velox Motion produces cinematic visual effects and motion design for top-tier entertainment franchises.",
-        "challenge": "Needed a portfolio that felt as groundbreaking as their visual effects without sacrificing load speed or mobile responsiveness.",
-        "solution": "Engineered a lightweight WebGL/GSAP interactive showcase with smooth page transitions and video reel integration.",
-        "techStack": ["Three.js", "GSAP", "Next.js", "Tailwind CSS"],
-        "stats": [
-          { "label": "Page Impressions", "value": "1.2M" },
-          { "label": "Award Nominations", "value": "4 Site of the Day" }
-        ]
-      }
+      "role": "Shopify Flagship & Motion Direction",
+      "client": "Ikutsi"
+    },
+    {
+      "id": "dev-axioms",
+      "name": "Dev Axioms",
+      "category": "Developer Tools",
+      "categories": ["Developer Tools", "Landing Page"],
+      "image": "/projects/dev axioms.png",
+      "year": "2024",
+      "featured": false,
+      "description": "Open-source technical interview workspace and interactive practice arena.",
+      "liveUrl": "https://devaxioms.vercel.app",
+      "hasCaseStudy": true,
+      "role": "UI/UX & Interactive Coding Arena",
+      "client": "Dev Axioms OSS"
+    },
+    {
+      "id": "zed-ui",
+      "name": "Zed UI",
+      "category": "Developer Tools",
+      "categories": ["Developer Tools", "Landing Page"],
+      "image": "/projects/zed ui.png",
+      "year": "2024",
+      "featured": false,
+      "description": "Animated, production-ready UI component system for modern web products.",
+      "liveUrl": "https://zedui.vercel.app",
+      "hasCaseStudy": true,
+      "role": "Component Engineering & Docs Site",
+      "client": "Zed UI Core"
     }
   ],
   "services": [
     {
-      "number": "1",
+      "number": "01",
       "title": "Brand Identity",
       "desc": "Distinctive brand identities built to give ambitious businesses a clear voice, visual character, and memorable presence.",
       "items": [
         "Brand Strategy & Positioning",
         "Visual Identity Systems",
-        "Art Direction & Typography",
-        "Brand Guidelines"
+        "Logo & Typography Suites",
+        "Brand Guidelines & Design Tokens"
       ]
     },
     {
-      "number": "2",
-      "title": "Website Design & Development",
-      "desc": "High-performance websites that combine thoughtful design, storytelling, motion, and technology into one seamless experience.",
+      "number": "02",
+      "title": "UI / UX Design",
+      "desc": "User-first digital interfaces that combine clean aesthetic discipline with intuitive functionality and high conversion.",
       "items": [
-        "Creative UI/UX & Web Design",
-        "Next.js & High-Performance Development",
-        "Motion & Interactive Experiences",
-        "Technical SEO & Performance"
+        "Web & Mobile App Design",
+        "Interactive Prototypes & Wireframing",
+        "Design Systems & Component Libraries",
+        "User Journey & Conversion Optimization"
       ]
     },
     {
-      "number": "3",
-      "title": "E-Commerce Experiences",
-      "desc": "Premium e-commerce experiences designed to make products easier to discover, brands easier to trust, and buying easier to complete.",
+      "number": "03",
+      "title": "Web Development",
+      "desc": "High-performance websites and web applications engineered with modern frontend stacks, sub-second loads, and fluid animations.",
       "items": [
-        "Shopify & Headless Commerce",
-        "E-Commerce UX & Design",
-        "Product & Collection Experiences",
-        "Conversion & Performance Optimization"
+        "Next.js & React Applications",
+        "Motion Design & Interactive 3D",
+        "Headless CMS Integration",
+        "Technical SEO & Performance Engineering"
       ]
     },
     {
-      "number": "4",
-      "title": "Digital Experiences",
-      "desc": "Immersive digital experiences using motion, interaction, and 3D to make brands feel alive across every touchpoint.",
+      "number": "04",
+      "title": "Digital Growth",
+      "desc": "Strategic digital execution to accelerate customer acquisition, scale visibility, and turn visitors into loyal clients.",
       "items": [
-        "Scroll-Based Storytelling",
-        "3D & Interactive Experiences",
-        "Motion Design & Micro-Interactions",
-        "Creative Development"
+        "Landing Page Systems",
+        "Conversion Rate Optimization (CRO)",
+        "Search Engine Optimization (SEO)",
+        "Analytics, Attribution & Speed Audits"
       ]
     }
-  ]
+  ],
+  "testimonials": [
+    {
+      "quote": "Hyper Meridian transformed our online identity into something our competitors constantly try to copy. Exceptional craft.",
+      "author": "Marcus Vance",
+      "role": "Founder & CEO, Vance Labs"
+    },
+    {
+      "quote": "Fast, direct, and uncompromising on quality. They delivered a world-class web platform 3 weeks ahead of schedule.",
+      "author": "Priya Sharma",
+      "role": "VP Product, Nexus AI"
+    },
+    {
+      "quote": "The cleanest design system our engineering team has ever received. Implementation took days instead of months.",
+      "author": "David Chen",
+      "role": "Head of Engineering, Drift Commerce"
+    }
+  ],
+  "meta": {
+    "title": "Hyper Meridian Studio — Independent Design & Engineering Studio",
+    "description": "Hyper Meridian is an independent design and engineering studio crafting premium brands, web platforms, and digital experiences that stand out."
+  }
 }

@@ -1,6 +1,5 @@
 import { Metadata } from "next";
 import { notFound } from "next/navigation";
-import Image from "next/image";
 import Link from "next/link";
 import Header from "@/app/components/layout/Header";
 import Footer from "@/app/components/layout/Footer";
@@ -14,64 +13,89 @@ interface Props {
   params: Promise<{ id: string }>;
 }
 
-export async function generateStaticParams() {
-  return config.selectedWork.map((project) => ({
-    id: project.id,
-  }));
-}
-
-export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  const { id } = await params;
-  const project = config.selectedWork.find((p) => p.id === id);
-
-  if (!project) {
-    return {
-      title: "Project Not Found | Hyper Meridian Studio",
-    };
-  }
-
-  return {
-    title: `${project.name} — Case Study | Hyper Meridian Studio`,
-    description: project.caseStudy?.overview || project.description,
-    openGraph: {
-      title: `${project.name} Case Study | ${config.studioName}`,
-      description: project.caseStudy?.overview || project.description,
-      images: [{ url: project.image }],
-    },
-  };
-}
-
-interface CaseStudyData {
-  client?: string;
-  role?: string;
-  overview?: string;
-  challenge?: string;
-  solution?: string;
-  techStack?: string[];
-  stats?: { label: string; value: string }[];
-  video?: string;
-  gallery?: string[];
-  mediaFit?: "cover" | "contain";
+interface GalleryItem {
+  type: "image" | "video";
+  url: string;
+  title?: string;
+  fullWidth?: boolean;
 }
 
 interface ProjectItem {
   id: string;
   name: string;
   category: string;
-  image: string;
+  categories?: string[];
+  image?: string;
   video?: string;
   year?: string;
+  featured?: boolean;
   description?: string;
   liveUrl?: string;
   hasCaseStudy?: boolean;
   mediaFit?: "cover" | "contain";
-  caseStudy?: CaseStudyData;
+  role?: string;
+  client?: string;
+  gallery?: GalleryItem[];
 }
 
-const projects = config.selectedWork as ProjectItem[];
+// Resilient helper to normalize projects from config whether stored as projects, allProjects, or selectedWork
+function getProjects(): ProjectItem[] {
+  const rawList = (config as any).projects || (config as any).allProjects || (config as any).selectedWork || [];
+  return rawList.map((p: any) => ({
+    id: p.id,
+    name: p.name,
+    category: p.category,
+    categories: p.categories && p.categories.length > 0 ? p.categories : [p.category],
+    image: p.image,
+    video: p.video || p.caseStudy?.video,
+    year: p.year || "2024",
+    featured: Boolean(p.featured),
+    description: p.description || p.caseStudy?.overview || "",
+    liveUrl: p.liveUrl,
+    hasCaseStudy: Boolean(p.hasCaseStudy),
+    mediaFit: p.mediaFit || "contain",
+    client: p.client || p.caseStudy?.client || p.name,
+    role: p.role || p.caseStudy?.role || "Design & Development",
+    gallery: (p.gallery && p.gallery.length > 0)
+      ? p.gallery
+      : (p.caseStudy?.gallery && p.caseStudy.gallery.length > 0)
+        ? p.caseStudy.gallery.map((g: any) => typeof g === "string" ? { type: "image", url: g } : g)
+        : [],
+  }));
+}
 
-export default async function CaseStudyPage({ params }: Props) {
+export async function generateStaticParams() {
+  const projects = getProjects();
+  return projects.map((project) => ({
+    id: project.id,
+  }));
+}
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { id } = await params;
+  const projects = getProjects();
+  const project = projects.find((p) => p.id === id);
+
+  if (!project) {
+    return {
+      title: "Project Not Found",
+    };
+  }
+
+  return {
+    title: project.name,
+    description: project.description,
+    openGraph: {
+      title: `${project.name} — Hyper Meridian Studio`,
+      description: project.description,
+      images: project.image ? [{ url: project.image }] : [],
+    },
+  };
+}
+
+export default async function ProjectDetailPage({ params }: Props) {
+  const { id } = await params;
+  const projects = getProjects();
   const currentIndex = projects.findIndex((p) => p.id === id);
 
   if (currentIndex === -1) {
@@ -79,18 +103,10 @@ export default async function CaseStudyPage({ params }: Props) {
   }
 
   const project = projects[currentIndex];
-  const { caseStudy } = project;
 
   // Next and Previous project navigation
   const prevProject = projects[(currentIndex - 1 + projects.length) % projects.length];
   const nextProject = projects[(currentIndex + 1) % projects.length];
-
-  // Helper for dynamic font size on metrics to handle long values gracefully
-  const getMetricFontSize = (value: string) => {
-    if (value.length > 14) return "text-xs sm:text-sm font-bold tracking-tight";
-    if (value.length > 8) return "text-sm sm:text-base font-bold tracking-tight";
-    return "text-lg sm:text-xl font-bold tracking-tight";
-  };
 
   return (
     <div className="bg-white text-black min-h-screen flex flex-col justify-between selection:bg-black selection:text-white">
@@ -103,66 +119,77 @@ export default async function CaseStudyPage({ params }: Props) {
         {/* Navigation Breadcrumb */}
         <div className="mb-8 flex items-center justify-between">
           <Link
-            href="/#work"
-            className="inline-flex items-center gap-2 font-sans text-xs font-semibold uppercase tracking-widest text-zinc-500 hover:text-black transition-colors no-underline"
+            href="/work"
+            className="inline-flex items-center gap-2 font-sans text-xs font-semibold uppercase tracking-widest text-zinc-500 hover:text-black transition-colors no-underline group"
           >
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+            <svg
+              width="14"
+              height="14"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+              className="transition-transform group-hover:-translate-x-1"
+            >
               <path d="M19 12H5M12 19l-7-7 7-7" />
             </svg>
-            <span>Back to Selected Work</span>
+            <span>Back to All Projects</span>
           </Link>
 
           <span className="font-sans text-xs font-medium text-zinc-400">
-            Case Study 0{currentIndex + 1} / 0{config.selectedWork.length}
+            Project {String(currentIndex + 1).padStart(2, "0")} / {String(projects.length).padStart(2, "0")}
           </span>
         </div>
 
-        {/* Hero Section */}
-        <div className="mb-10">
+        {/* Project Header */}
+        <div className="mb-12">
           <div className="flex items-center gap-3 mb-3">
             <span className="inline-block w-2 h-2 rounded-full bg-[var(--color-red)]" />
             <span className="font-sans text-xs font-bold uppercase tracking-widest text-[var(--color-red)]">
-              {project.category}
+              {project.categories?.[0] || project.category}
             </span>
             <span className="text-zinc-300">•</span>
             <span className="font-sans text-xs font-medium text-zinc-500">{project.year}</span>
           </div>
 
-          <h1 className="font-heading text-3xl sm:text-5xl font-bold tracking-tight text-black mb-4 max-w-[850px] leading-[1.1]">
+          <h1 className="font-heading text-3xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-black mb-4 max-w-[900px] leading-[1.1]">
             {project.name}
           </h1>
 
-          <p className="font-sans text-base sm:text-xl leading-relaxed text-zinc-600 max-w-[760px] font-normal mb-8">
-            {caseStudy?.overview || project.description}
-          </p>
+          {project.description && (
+            <p className="font-sans text-base sm:text-xl leading-relaxed text-zinc-600 max-w-[760px] font-normal mb-8">
+              {project.description}
+            </p>
+          )}
 
-          {/* Quick Metadata Grid Bar */}
+          {/* Minor Details Metadata Grid Bar */}
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-6 p-6 sm:p-7 bg-zinc-50 rounded-2xl border border-zinc-200/80 mb-10">
             <div>
               <span className="font-sans text-[11px] font-bold uppercase tracking-wider text-zinc-400 block mb-1">
                 Client
               </span>
               <span className="font-sans text-sm font-semibold text-zinc-900 block truncate">
-                {caseStudy?.client || project.name}
+                {project.client || project.name}
               </span>
             </div>
 
             <div>
               <span className="font-sans text-[11px] font-bold uppercase tracking-wider text-zinc-400 block mb-1">
-                Role & Scope
+                Services
               </span>
               <span className="font-sans text-sm font-semibold text-zinc-900 block truncate">
-                {caseStudy?.role || "Design & Development"}
+                {/* {project.role || "Design & Development"} */}
+                Design & Development
               </span>
             </div>
 
             <div>
-              <span className="font-sans text-[11px] font-bold uppercase tracking-wider text-zinc-400 block mb-1">
+              {/* <span className="font-sans text-[11px] font-bold uppercase tracking-wider text-zinc-400 block mb-1">
                 Year
               </span>
               <span className="font-sans text-sm font-semibold text-zinc-900 block">
                 {project.year}
-              </span>
+              </span> */}
             </div>
 
             <div className="flex items-center sm:justify-end">
@@ -171,7 +198,7 @@ export default async function CaseStudyPage({ params }: Props) {
                   href={project.liveUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-black text-white no-underline font-sans text-xs font-semibold hover:bg-zinc-800 transition-colors shadow-sm"
+                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-black text-white no-underline font-sans text-xs font-semibold hover:bg-[var(--color-red)] hover:-translate-y-0.5 transition-all shadow-sm"
                 >
                   <span>Visit Live Site</span>
                   <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
@@ -185,131 +212,88 @@ export default async function CaseStudyPage({ params }: Props) {
           </div>
         </div>
 
-        {/* Hero Media Showcase */}
-        {(() => {
-          const mediaFit = caseStudy?.mediaFit || project.mediaFit || "cover";
-          const fitClassName = mediaFit === "contain" ? "object-contain p-4 sm:p-8 bg-zinc-50" : "object-cover";
+        {/* Primary Hero Showcase (Auto-Adapts to any video or image size with zero clipping) */}
+        {(project.video || project.image) && (
+          <div className="w-full mb-12 shadow-lg rounded-2xl border border-zinc-200/90 overflow-hidden bg-zinc-950">
+            <CaseStudyMedia
+              videoUrl={project.video}
+              imageUrl={project.image}
+              posterUrl={project.image}
+              title={project.name}
+            />
+          </div>
+        )}
 
+        {/* Multiple Photos & Videos Showcase — Pinterest-style masonry */}
+        {project.gallery && project.gallery.length > 0 && (() => {
+          // Split gallery items into rows: fullWidth items get their own row,
+          // non-fullWidth items are distributed into two columns for masonry
+          const fullWidthItems: { item: typeof project.gallery[0]; idx: number }[] = [];
+          const columnItems: { item: typeof project.gallery[0]; idx: number }[] = [];
+
+          project.gallery.forEach((item, idx) => {
+            if (item.fullWidth) {
+              fullWidthItems.push({ item, idx });
+            } else {
+              columnItems.push({ item, idx });
+            }
+          });
+
+          const leftCol = columnItems.filter((_, i) => i % 2 === 0);
+          const rightCol = columnItems.filter((_, i) => i % 2 !== 0);
+
+          // Determine render order: column pair first, then fullWidth items
           return (
-            <div className="relative w-full aspect-[16/9] sm:aspect-[21/9] rounded-2xl overflow-hidden border border-zinc-200/90 shadow-lg mb-14 bg-zinc-100">
-              <CaseStudyMedia
-                videoUrl={caseStudy?.video || project.video}
-                imageUrl={project.image}
-                title={project.name}
-                fitClassName={fitClassName}
-              />
+            <div className="mb-14 flex flex-col gap-4">
+              {/* Two-column masonry section */}
+              {columnItems.length > 0 && (
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-4 items-start">
+                  {/* Left column */}
+                  <div className="flex flex-col gap-4">
+                    {leftCol.map(({ item, idx }) => (
+                      <div key={idx} className="w-full rounded-2xl overflow-hidden border border-zinc-200/80 shadow-sm">
+                        <CaseStudyMedia
+                          videoUrl={item.type === "video" ? item.url : undefined}
+                          imageUrl={item.type === "image" ? item.url : undefined}
+                          posterUrl={item.type === "image" ? item.url : project.image}
+                          title={item.title || `${project.name} Media ${idx + 1}`}
+                        />
+                      </div>
+                    ))}
+                  </div>
+                  {/* Right column */}
+                  <div className="flex flex-col gap-4">
+                    {rightCol.map(({ item, idx }) => (
+                      <div key={idx} className="w-full rounded-2xl overflow-hidden border border-zinc-200/80 shadow-sm">
+                        <CaseStudyMedia
+                          videoUrl={item.type === "video" ? item.url : undefined}
+                          imageUrl={item.type === "image" ? item.url : undefined}
+                          posterUrl={item.type === "image" ? item.url : project.image}
+                          title={item.title || `${project.name} Media ${idx + 1}`}
+                        />
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              )}
+
+              {/* Full-width items */}
+              {fullWidthItems.map(({ item, idx }) => (
+                <div key={idx} className="w-full rounded-2xl overflow-hidden border border-zinc-200/80 shadow-sm">
+                  <CaseStudyMedia
+                    videoUrl={item.type === "video" ? item.url : undefined}
+                    imageUrl={item.type === "image" ? item.url : undefined}
+                    posterUrl={item.type === "image" ? item.url : project.image}
+                    title={item.title || `${project.name} Media ${idx + 1}`}
+                  />
+                </div>
+              ))}
             </div>
           );
         })()}
 
-        {/* Key Metrics / Impact Grid (Minimal & Compact) */}
-        {caseStudy?.stats && caseStudy.stats.length > 0 && (
-          <div className="mb-16">
-            <h2 className="font-sans text-xs font-bold uppercase tracking-widest text-zinc-400 mb-4">
-              Measurable Impact & Results
-            </h2>
-
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-              {caseStudy.stats.map((stat: { label: string; value: string }, idx: number) => (
-                <div
-                  key={idx}
-                  className="bg-zinc-50/80 border border-zinc-200/60 rounded-xl p-4 sm:p-5 flex flex-col justify-between hover:border-zinc-300 transition-all"
-                >
-                  <span className={`font-heading text-black block mb-1 leading-tight ${getMetricFontSize(stat.value)}`}>
-                    {stat.value}
-                  </span>
-                  <span className="font-sans text-[11px] font-medium uppercase tracking-wider text-zinc-500">
-                    {stat.label}
-                  </span>
-                </div>
-              ))}
-            </div>
-          </div>
-        )}
-
-        {/* Detailed Narrative Section */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 sm:gap-16 mb-20 border-t border-zinc-200 pt-16">
-          {/* Left Column: Challenge */}
-          <div className="lg:col-span-6">
-            <span className="font-sans text-xs font-bold uppercase tracking-widest text-[var(--color-red)] block mb-3">
-              01. The Challenge
-            </span>
-            <h3 className="font-heading text-2xl sm:text-3xl font-bold text-black mb-5">
-              Identifying core friction points and opportunity gaps.
-            </h3>
-            <p className="font-sans text-base sm:text-lg leading-relaxed text-zinc-600">
-              {caseStudy?.challenge ||
-                "Addressing operational bottlenecks, modernizing legacy design patterns, and establishing an agile platform designed for scale."}
-            </p>
-          </div>
-
-          {/* Right Column: Solution & Tech Stack */}
-          <div className="lg:col-span-6">
-            <span className="font-sans text-xs font-bold uppercase tracking-widest text-black block mb-3">
-              02. The Solution
-            </span>
-            <h3 className="font-heading text-2xl sm:text-3xl font-bold text-black mb-5">
-              Architected for high velocity, performance, and conversion.
-            </h3>
-            <p className="font-sans text-base sm:text-lg leading-relaxed text-zinc-600 mb-8">
-              {caseStudy?.solution ||
-                "Combining responsive visual systems, clean modular code, and sub-second load times into a cohesive digital ecosystem."}
-            </p>
-
-            {/* Tech Stack Pills */}
-            {caseStudy?.techStack && caseStudy.techStack.length > 0 && (
-              <div>
-                <span className="font-sans text-xs font-bold uppercase tracking-widest text-zinc-400 block mb-3">
-                  Stack & Deliverables
-                </span>
-                <div className="flex flex-wrap gap-2">
-                  {caseStudy.techStack.map((tech: string, index: number) => (
-                    <span
-                      key={index}
-                      className="px-4 py-2 rounded-full bg-zinc-100 border border-zinc-200/80 text-zinc-800 font-sans text-xs font-semibold"
-                    >
-                      {tech}
-                    </span>
-                  ))}
-                </div>
-              </div>
-            )}
-          </div>
-        </div>
-
-        {/* Visual Showcase Gallery */}
-        {caseStudy?.gallery && caseStudy.gallery.length > 0 && (
-          <div className="mb-20 border-t border-zinc-200 pt-16">
-            <h2 className="font-sans text-xs font-bold uppercase tracking-widest text-zinc-400 mb-8">
-              Visual Showcase & Gallery
-            </h2>
-
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
-              {caseStudy.gallery.map((mediaUrl: string, idx: number) => {
-                const mediaFit = caseStudy?.mediaFit || project.mediaFit || "cover";
-                const fitClassName = mediaFit === "contain" ? "object-contain p-4 bg-zinc-50" : "object-cover";
-
-                return (
-                  <div
-                    key={idx}
-                    className="relative w-full aspect-[16/10] rounded-2xl overflow-hidden border border-zinc-200/90 shadow-md group bg-zinc-100"
-                  >
-                    <Image
-                      src={mediaUrl}
-                      alt={`${project.name} Gallery Showcase ${idx + 1}`}
-                      fill
-                      className={`${fitClassName} transition-transform duration-700 ease-out group-hover:scale-105`}
-                      sizes="(max-width: 768px) 100vw, 50vw"
-                    />
-                  </div>
-                );
-              })}
-            </div>
-          </div>
-        )}
-
         {/* Project Navigation Footer Bar */}
-        <div className="border-t border-b border-zinc-200 py-8 flex justify-between items-center gap-4">
+        <div className="border-t border-b border-zinc-200 py-8 flex justify-between items-center gap-4 mt-8">
           <Link
             href={`/work/${prevProject.id}`}
             className="group flex flex-col text-left no-underline text-black"

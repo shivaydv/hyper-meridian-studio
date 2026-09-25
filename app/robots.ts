@@ -3,7 +3,12 @@ import config from "@/config.json";
 
 
 export default function robots(): MetadataRoute.Robots {
-  const baseUrl = `https://${config.siteUrl}` || "http://localhost:3000";
+  const rawUrl = config.siteUrl || "https://hypermeridianstudio.vercel.app";
+  const baseUrl = (rawUrl.startsWith("http://") || rawUrl.startsWith("https://")
+    ? rawUrl
+    : `https://${rawUrl}`
+  ).replace(/\/$/, "");
+
   return {
     rules: [
       {
@@ -13,6 +18,5 @@ export default function robots(): MetadataRoute.Robots {
       },
     ],
     sitemap: `${baseUrl}/sitemap.xml`,
-    host: baseUrl,
   };
 }

@@ -2,7 +2,11 @@ import { MetadataRoute } from "next";
 import config from "@/config.json";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const baseUrl = config.siteUrl;
+  const rawUrl = config.siteUrl || "https://hypermeridianstudio.vercel.app";
+  const baseUrl = (rawUrl.startsWith("http://") || rawUrl.startsWith("https://")
+    ? rawUrl
+    : `https://${rawUrl}`
+  ).replace(/\/$/, "");
   const lastModified = new Date();
 
   const allProjects = (((config as any).projects || (config as any).allProjects || (config as any).selectedWork || []) as Array<{ id: string; hasCaseStudy?: boolean }>);

@@ -2,7 +2,7 @@
   "$schema": "./config.schema.json",
   "studioName": "Hyper Meridian Studio",
   "domain": "hypermeridianstudio.vercel.app",
-  "siteUrl": "hypermeridianstudio.vercel.app",
+  "siteUrl": "https://hypermeridianstudio.vercel.app",
   "email": "hypermeridianstudio@gmail.com",
   "calLink": "https://cal.com/shivaydv/hypermeridianstudio",
   "socials": {

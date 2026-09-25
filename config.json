@@ -14,6 +14,7 @@
     "subhead": "No corporate jargon—just beautiful, fast websites and apps. We help ambitious companies build premium digital experiences that stand out.",
     "carouselImages": [
       "/projects/amar/amar mahal.png",
+      "/projects/clinic/clinic1.png",
       "/projects/ultra genz.png",
       "/projects/vyomtics.png",
       "/projects/endorsy.png",
@@ -57,6 +58,37 @@
           "url": "/projects/amar/amar3.png",
           "title": "Stay Options",
           "fullWidth": true
+        }
+      ]
+    },
+    {
+      "id": "vance-clinic",
+      "name": "Vance Clinic",
+      "category": "Healthcare",
+      "categories": ["Healthcare", "Digitial Experience"],
+      "image": "/projects/clinic/clinic1.png",
+      "year": "2026",
+      "featured": true,
+      "description": "A modern digital presence for a leading dental clinic in Lucknow.",
+      "liveUrl": "https://vance-clinic.vercel.app",
+      "hasCaseStudy": true,
+      "role": "Web Design & Development",
+      "client": "Vance Clinic",
+      "gallery": [
+        {
+          "type": "image",
+          "url": "/projects/clinic/clinic3.png",
+          "title": "Treatment Room"
+        },
+        {
+          "type": "image",
+          "url": "/projects/clinic/clinic4.png",
+          "title": "Reception Area"
+        },
+        {
+          "type": "image",
+          "url": "/projects/clinic/clinic2.png",
+          "title": "Day at Vance Clinic"
         }
       ]
     },
@@ -111,7 +143,7 @@
       "categories": ["SaaS", "Landing Page"],
       "image": "/projects/endorsy.png",
       "year": "2024",
-      "featured": true,
+      "featured": false,
       "description": "Social proof engine and testimonial collection widgets.",
       "liveUrl": "https://endorsy.in",
       "hasCaseStudy": true,

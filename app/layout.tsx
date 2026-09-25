@@ -6,26 +6,20 @@ import "./globals.css";
 const manrope = Manrope({
   variable: "--font-heading",
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700", "800"],
   display: "swap",
-  preload: true,
 });
 
 const inter = Inter({
   variable: "--font-body",
   subsets: ["latin"],
-  weight: ["400", "500", "600"],
   display: "swap",
-  preload: true,
 });
 
 const playfair = Playfair_Display({
   variable: "--font-serif",
   subsets: ["latin"],
   style: ["italic"],
-  weight: ["400", "500", "600"],
   display: "swap",
-  preload: true,
 });
 
 export const viewport: Viewport = {

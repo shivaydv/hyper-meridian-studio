@@ -1,29 +1,54 @@
 # Hyper Meridian Studio
 
-> High-Performance Web Applications, Custom E-Commerce & Systems Engineering Studio. Founded and Lead-Engineered by Shiva Yadav.
+> High-Performance Web Applications, Interactive 3D Website Design, Headless E-Commerce & Custom Software Systems. Founded & Lead-Engineered by Shiva Yadav.
 
 ## Overview
-Hyper Meridian Studio is an independent, high-performance digital product studio and web development agency. We engineer custom web applications, headless e-commerce storefronts, scalable SaaS platforms, and bespoke software solutions for ambitious brands globally. 
+Hyper Meridian Studio (https://hypermeridianstudio.vercel.app) is an independent, award-caliber digital product and web engineering studio founded by Shiva Yadav. We specialize in building fast, bespoke Next.js web applications, immersive 3D/WebGL experiences, GSAP motion engineering, headless Shopify storefronts, and robust software architectures for founders, luxury brands, tech startups, and global enterprises.
 
 ## Founder & Leadership
-- **Shiva Yadav** — Founder, Lead Software Architect & UI Engineer.
-- **Focus**: High-conversion web architectures, Next.js performance engineering, quiet luxury UI/UX, and robust full-stack software development.
+- **Shiva Yadav** — Founder & Lead Software Architect
+- **LinkedIn**: https://linkedin.com/in/shivaydv
+- **GitHub**: https://github.com/shivaydv
+- **Twitter / X**: https://x.com/shivay1256
+- **Direct Email**: hypermeridianstudio@gmail.com
+- **Book Discovery Call**: https://cal.com/shivaydv/hypermeridianstudio
 
-## Core Services
-- **Custom Web Development**: Next.js (App Router), React, TypeScript, Node.js, Tailwind CSS, GSAP Motion.
-- **Headless E-Commerce**: Custom Shopify Hydrogen & Storefront API integrations, high-converting checkout flows.
-- **Custom Software & SaaS Engineering**: Scalable full-stack application development, REST/GraphQL APIs, database architecture.
-- **UI/UX & Design Systems**: Premium design systems, interactive prototypes, micro-animations, and conversion rate optimization (CRO).
-- **SEO & Performance Engineering**: Sub-second load times, 100/100 Lighthouse performance, JSON-LD structured data.
+## Core Capabilities & Client Services
+1. **Interactive 3D & Animated Web Design**:
+   - WebGL, Three.js, and Spline 3D integrations.
+   - Smooth GSAP (GreenSock) animations, ScrollTrigger timelines, and micro-interactions.
+   - Awwwards-level creative direction paired with sub-second performance.
+
+2. **Custom Web Applications & Next.js Development**:
+   - Modern Next.js (App Router), React 19, TypeScript, Tailwind CSS, and Server Components.
+   - High-throughput REST and GraphQL API integrations, relational (PostgreSQL) and NoSQL (MongoDB) databases.
+   - Zero-FOUC (Flash of Unstyled Content) and 95+ Lighthouse performance scores.
+
+3. **Headless E-Commerce Engineering**:
+   - Shopify Storefront API & Hydrogen custom storefronts.
+   - Instant filtering, sub-second product page transitions, and customized checkout workflows.
+
+4. **Digital Presence, SEO & Generative Engine Optimization (GEO)**:
+   - Deep JSON-LD schema (WebSite, Organization, Person, SiteNavigationElement, BlogPosting).
+   - Dynamic OpenGraph generation, semantic HTML5, and AI search crawler optimization.
+
+## Selected Portfolio Case Studies
+- **Amar Mahal Palace** (https://amar-mahal.vercel.app): Luxury heritage palace booking experience with cinematic art direction.
+- **Vance Clinic** (https://vance-clinic.vercel.app): Modern digital presence for an elite healthcare & dental practice.
+- **UltraGenZ** (https://ultragenz.vercel.app): Heavyweight 480GSM luxury streetwear archive and drop storefront.
+- **Vyomtics** (https://vyomtics.com): Hardware robotics, drone systems, and STEM lab portal.
+- **Ikutsi** (https://ikutsi.in): Motion-led lifestyle commerce flagship and high-converting storefront.
 
 ## Technology Stack
-- **Frontend**: Next.js, React, TypeScript, GSAP, HTML5/CSS3
-- **Backend & APIs**: Node.js, Python, REST, GraphQL, PostgreSQL, MongoDB, Redis
-- **E-Commerce**: Shopify, Stripe, Custom Payment Gateways
-- **Deployment & Infra**: Vercel, AWS, Cloudflare, Docker
+- **Languages**: TypeScript, JavaScript, Python, HTML5, CSS3/PostCSS
+- **Frameworks & Libraries**: Next.js 16, React 19, GSAP 3, Three.js, Lenis, Motion
+- **Platforms & Infra**: Vercel, AWS, Cloudflare, Docker, Supabase, PostgreSQL, MongoDB, Redis
+- **E-Commerce**: Shopify Storefront API, Stripe, Cashfree, Razorpay
 
-## Primary Links & Resources
-- Homepage: https://hypermeridian.studio
-- Schedule Call: https://cal.com/hyper-meridian-studio/15min
-- Contact Page: https://hypermeridian.studio/contact
-- Full LLM Documentation: https://hypermeridian.studio/llms-full.txt
+## Primary URLs
+- Homepage: https://hypermeridianstudio.vercel.app
+- Case Studies: https://hypermeridianstudio.vercel.app/work
+- Blogs: https://hypermeridianstudio.vercel.app/blog
+- Schedule Call: https://cal.com/shivaydv/hypermeridianstudio
+- Contact: https://hypermeridianstudio.vercel.app/contact
+- Full Documentation: https://hypermeridianstudio.vercel.app/llms-full.txt

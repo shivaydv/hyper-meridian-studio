@@ -6,7 +6,17 @@
   "email": "hypermeridianstudio@gmail.com",
   "calLink": "https://cal.com/shivaydv/hypermeridianstudio",
   "socials": {
-    "instagram": "https://instagram.com/hypermeridianstudio"
+    "instagram": "https://instagram.com/hypermeridianstudio",
+    "twitter": "https://x.com/shivay1256",
+    "github": "https://github.com/shivaydv",
+    "linkedin": "https://linkedin.com/in/shivaydv",
+    "youtube": "https://www.youtube.com/@shivay1256"
+  },
+  "founder": {
+    "name": "Shiva Yadav",
+    "role": "Founder & Lead Software Architect",
+    "website": "https://shivayadav.dev",
+    "linkedin": "https://linkedin.com/in/shivaydv"
   },
   "hero": {
     "badgeText": "Available for new projects",

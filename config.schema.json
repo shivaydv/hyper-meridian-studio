@@ -18,6 +18,16 @@
         "instagram": { "type": "string" },
         "twitter": { "type": "string" },
         "github": { "type": "string" },
+        "linkedin": { "type": "string" },
+        "youtube": { "type": "string" }
+      }
+    },
+    "founder": {
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "role": { "type": "string" },
+        "website": { "type": "string" },
         "linkedin": { "type": "string" }
       }
     },

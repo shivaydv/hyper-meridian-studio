@@ -16,6 +16,20 @@ export default function robots(): MetadataRoute.Robots {
         allow: "/",
         disallow: ["/api/", "/_next/"],
       },
+      {
+        userAgent: [
+          "GPTBot",
+          "ChatGPT-User",
+          "ClaudeBot",
+          "PerplexityBot",
+          "Google-Extended",
+          "Applebot-Extended",
+          "CCBot",
+          "cohere-ai",
+          "Bytespider"
+        ],
+        allow: ["/", "/llms.txt", "/llms-full.txt", "/blog", "/work"],
+      },
     ],
     sitemap: `${baseUrl}/sitemap.xml`,
   };

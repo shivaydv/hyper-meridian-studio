@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import Logo from "../ui/Logo";
 import { gsap, ScrollTrigger } from "@/lib/gsap";
 import Link from "next/link";
 import config from "@/config.json";
@@ -150,10 +149,9 @@ export default function Footer() {
         }}
       >
         
-        {/* Left Side: Logo & Copyright */}
+        {/* Left Side: Brand & Copyright */}
         <div className="footer-brand-section" style={{ maxWidth: 320 }}>
-          <div style={{ display: "flex", alignItems: "center", gap: 8, marginBottom: 24 }}>
-            <Logo size={24} color="#000" />
+          <div style={{ marginBottom: 20 }}>
             <span style={{ 
               fontFamily: "var(--font-heading)", 
               fontWeight: 800, 
@@ -169,10 +167,26 @@ export default function Footer() {
             fontSize: "0.85rem", 
             color: "#666", 
             lineHeight: 1.65,
-            marginBottom: 24,
+            marginBottom: 16,
             paddingBottom: "4px"
           }}>
             Creative design & engineering studio building high-performance websites, e-commerce stores, custom software, and digital marketing growth engines.
+          </p>
+          <p style={{
+            fontFamily: "var(--font-body)",
+            fontSize: "0.8rem",
+            color: "#666",
+            marginBottom: 20,
+          }}>
+            Author:{" "}
+            <a 
+              href="https://linkedin.com/in/shivaydv" 
+              target="_blank" 
+              rel="noopener noreferrer"
+              style={{ color: "var(--color-black)", fontWeight: 600, textDecoration: "underline", textUnderlineOffset: 3 }}
+            >
+              Shiva Yadav
+            </a>
           </p>
           <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", flexWrap: "wrap", gap: 12 }}>
             <p style={{ 
@@ -214,23 +228,27 @@ export default function Footer() {
         {/* Right Side: Links Grid */}
         <div ref={linksRef} className="footer-links-grid">
           
-          {/* Column 1 */}
-          <div style={{ display: "flex", flexDirection: "column", gap: 16 }}>
-            <h4 style={{ fontFamily: "var(--font-heading)", fontSize: "0.85rem", fontWeight: 700, color: "rgba(0,0,0,0.4)", marginBottom: 8, textTransform: "uppercase", letterSpacing: "0.05em" }}>Company</h4>
+          {/* Column 1: Company */}
+          <div style={{ display: "flex", flexDirection: "column", gap: 14 }}>
+            <h4 style={{ fontFamily: "var(--font-heading)", fontSize: "0.82rem", fontWeight: 700, color: "rgba(0,0,0,0.4)", marginBottom: 8, textTransform: "uppercase", letterSpacing: "0.06em" }}>Company</h4>
             <Link href="/#about" className="footer-link">About Studio</Link>
             <Link href="/work" className="footer-link">Case Studies</Link>
+            <Link href="/blog" className="footer-link">Blogs</Link>
             <Link href="/contact" className="footer-link">Contact Us</Link>
           </div>
 
-          {/* Column 2 */}
-          <div style={{ display: "flex", flexDirection: "column", gap: 16 }}>
-            <h4 style={{ fontFamily: "var(--font-heading)", fontSize: "0.85rem", fontWeight: 700, color: "rgba(0,0,0,0.4)", marginBottom: 8, textTransform: "uppercase", letterSpacing: "0.05em" }}>Socials</h4>
+          {/* Column 2: Socials */}
+          <div style={{ display: "flex", flexDirection: "column", gap: 14 }}>
+            <h4 style={{ fontFamily: "var(--font-heading)", fontSize: "0.82rem", fontWeight: 700, color: "rgba(0,0,0,0.4)", marginBottom: 8, textTransform: "uppercase", letterSpacing: "0.06em" }}>Socials</h4>
+            <a href="https://linkedin.com/in/shivaydv" target="_blank" rel="noopener noreferrer" className="footer-link">LinkedIn</a>
+            <a href="https://x.com/shivay1256" target="_blank" rel="noopener noreferrer" className="footer-link">Twitter / X</a>
+            <a href="https://github.com/shivaydv" target="_blank" rel="noopener noreferrer" className="footer-link">GitHub</a>
             <a href={config.socials.instagram} target="_blank" rel="noopener noreferrer" className="footer-link">Instagram</a>
           </div>
 
-          {/* Column 3 */}
-          <div style={{ display: "flex", flexDirection: "column", gap: 16 }}>
-            <h4 style={{ fontFamily: "var(--font-heading)", fontSize: "0.85rem", fontWeight: 700, color: "rgba(0,0,0,0.4)", marginBottom: 8, textTransform: "uppercase", letterSpacing: "0.05em" }}>Legal</h4>
+          {/* Column 3: Legal */}
+          <div style={{ display: "flex", flexDirection: "column", gap: 14 }}>
+            <h4 style={{ fontFamily: "var(--font-heading)", fontSize: "0.82rem", fontWeight: 700, color: "rgba(0,0,0,0.4)", marginBottom: 8, textTransform: "uppercase", letterSpacing: "0.06em" }}>Legal</h4>
             <Link href="/privacy-policy" className="footer-link">Privacy Policy</Link>
             <Link href="/terms-of-service" className="footer-link">Terms of Service</Link>
           </div>

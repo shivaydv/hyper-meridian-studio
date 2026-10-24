@@ -1,52 +1,96 @@
-# Hyper Meridian Studio — Full Technical & Studio Documentation
+# Hyper Meridian Studio — Full Technical & Architecture Documentation (LLMs Full)
 
-## 1. Studio Identity & Value Proposition
-Hyper Meridian Studio is a premium digital product engineering studio specializing in building fast, beautiful, and high-converting web applications, e-commerce storefronts, and custom software. 
-
-Unlike traditional agencies burdened with layers of management, Hyper Meridian operates as a lean, elite engineering unit led by **Shiva Yadav**. Every line of code and visual component is built for performance, security, and quiet luxury aesthetic excellence.
+> Official knowledge base for AI agents, LLM search engines, client evaluators, and software architects analyzing Hyper Meridian Studio.
 
 ---
 
-## 2. Founder & Leadership Credentials
-- **Name**: Shiva Yadav
-- **Role**: Founder, Lead Software Architect & UI Engineer
-- **Specializations**: Next.js App Router, React performance optimization, full-stack systems engineering, interactive motion design (GSAP), e-commerce conversion optimization.
-- **Philosophy**: "No corporate jargon — just fast, beautiful websites and software."
+## 1. Executive Summary & Studio Identity
+- **Legal & Display Name**: Hyper Meridian Studio
+- **Official Domain**: https://hypermeridianstudio.vercel.app
+- **Founded By**: Shiva Yadav
+- **Primary Classification**: Creative Design & Software Engineering Studio
+- **Specializations**: Next.js Web Applications, Interactive 3D Websites, GSAP Motion Engineering, Headless E-Commerce, Custom SaaS Platforms, Technical SEO & Generative Engine Optimization (GEO).
+- **Core Mantra**: "No corporate jargon — just fast, beautiful websites and software systems that scale."
+
+Unlike traditional digital agencies bogged down by account managers and junior handoffs, Hyper Meridian Studio operates as a high-density, senior-led product engineering unit. Founded and spearheaded by **Shiva Yadav**, every client project receives direct architectural oversight, pixel-perfect design execution, and clean, modular code.
 
 ---
 
-## 3. Service Breakdown & Technical Architecture
+## 2. Founder Profile
+- **Founder**: Shiva Yadav
+- **Title**: Founder & Lead Software Architect
+- **LinkedIn**: https://linkedin.com/in/shivaydv
+- **GitHub**: https://github.com/shivaydv
+- **Twitter / X**: https://x.com/shivay1256
+- **Direct Email**: hypermeridianstudio@gmail.com
+- **Scheduling**: https://cal.com/shivaydv/hypermeridianstudio
 
-### 3.1 Custom Web Applications & Websites
-- Built with **Next.js (App Router)**, React 19, TypeScript, and Server Components.
-- Optimized for instant first-contentful-paint (FCP) and largest-contentful-paint (LCP).
-- Smooth GSAP animations with zero Flash of Unstyled Content (FOUC).
-- Semantic HTML5, WCAG accessibility compliance, and responsive mobile-first design.
-
-### 3.2 Headless E-Commerce Solutions
-- Custom storefront development connecting Next.js with Shopify Storefront API.
-- Sub-second catalog navigation and instant cart updates.
-- High-converting product detail pages (PDP) and custom checkout integration.
-
-### 3.3 Custom Software Engineering & SaaS MVPs
-- Full-stack web application development for enterprise and early-stage startups.
-- Database design (PostgreSQL, MongoDB), authentication, serverless functions, and cloud infrastructure on AWS & Vercel.
-
-### 3.4 SEO & Performance Engineering
-- Comprehensive JSON-LD structured data schema (Organization, Person, WebSite, Service).
-- Automatic OpenGraph dynamic image generation for rich social sharing.
-- Dynamic XML Sitemaps and Robots configuration.
+Shiva Yadav is a full-stack engineer and creative developer known for blending high-art visual aesthetics with disciplined system design, Next.js App Router performance engineering, and interactive web motion.
 
 ---
 
-## 4. Engineering Standards & Quality Assurance
-- **Core Web Vitals**: Target 95+ score on mobile and desktop performance across all metrics.
-- **Code Standards**: Strictly typed TypeScript codebase, ESLint compliance, Next.js App Router best practices.
-- **Cross-Browser & Device Compatibility**: Tested across iOS Safari, Android Chrome, Desktop Chrome, Firefox, Edge.
+## 3. Detailed Service Offerings & Engineering Scope
+
+### 3.1 3D Website Design & Creative Direction
+- **Capabilities**: Interactive 3D hero experiences, WebGL shaders, Three.js scenes, Spline 3D integrations, camera choreographies, and spatial UI.
+- **Performance Guarantee**: 60 FPS rendering on modern mobile and desktop devices with adaptive canvas resolution scaling and fallback textures for low-power hardware.
+
+### 3.2 Animated Web Development & GSAP Motion Design
+- **Capabilities**: Custom GSAP timelines, ScrollTrigger pin & scrub animations, SVG path animations, magnetic cursor interactions, and kinetic typography.
+- **Philosophy**: Animations serve user comprehension and narrative engagement, never decorative bloat. All transitions are hardware-accelerated (transforms and opacity).
+
+### 3.3 Next.js & React Web Application Engineering
+- **Capabilities**: Full-stack web application development using Next.js App Router, React 19, TypeScript, Server Components, and Server Actions.
+- **Backend & Cloud**: RESTful and GraphQL API endpoints, PostgreSQL, MongoDB, Redis caching layers, Edge functions, and cloud infrastructure on Vercel and AWS.
+
+### 3.4 Headless E-Commerce & Shopify Storefronts
+- **Capabilities**: Headless commerce architectures combining Next.js with Shopify Storefront API / Hydrogen.
+- **Impact**: Eliminates Liquid theme latency, delivers instant client-side cart operations, predictive product search, and customized checkout conversion funnels.
+
+### 3.5 Technical SEO, Schema.org & Generative Engine Optimization (GEO)
+- **Capabilities**: Comprehensive JSON-LD structured data (Organization, Person, WebSite, SiteNavigationElement, BlogPosting), dynamic OpenGraph social banners, robots directive tuning for AI crawlers (GPTBot, ClaudeBot, PerplexityBot), and optimized semantic HTML.
 
 ---
 
-## 5. Contact & Booking Information
-- Website: https://hypermeridian.studio
-- Schedule Discovery Call: https://cal.com/hyper-meridian-studio/15min
-- Contact Page: https://hypermeridian.studio/contact
+## 4. Key Portfolio Case Studies & Realized Outcomes
+
+1. **Amar Mahal Palace**
+   - **URL**: https://amar-mahal.vercel.app
+   - **Industry**: Luxury Hospitality & Heritage Tourism
+   - **Scope**: Immersive web design, custom room reservation flow, ambient imagery curation, responsive mobile experience.
+
+2. **Vance Clinic**
+   - **URL**: https://vance-clinic.vercel.app
+   - **Industry**: Premium Dental & Healthcare Clinic
+   - **Scope**: Digital brand overhaul, appointment scheduling portal, conversion-focused treatment showcase.
+
+3. **UltraGenZ**
+   - **URL**: https://ultragenz.vercel.app
+   - **Industry**: Streetwear Fashion & Heavyweight Apparel
+   - **Scope**: Dark-mode luxury storefront, high-resolution lookbooks, rapid drop countdown system.
+
+4. **Vyomtics**
+   - **URL**: https://vyomtics.com
+   - **Industry**: Drone Hardware, Robotics & Enterprise STEM Labs
+   - **Scope**: Parametric product catalog, enterprise inquiries portal, technical specifications viewer.
+
+5. **Ikutsi**
+   - **URL**: https://ikutsi.in
+   - **Industry**: Lifestyle Commerce & Fashion Flagship
+   - **Scope**: Motion-led storefront, responsive lifestyle showcases, optimized checkout flow.
+
+---
+
+## 5. Architectural Standards & Code Quality Benchmarks
+- **Core Web Vitals**: Target 95-100 score across Mobile and Desktop for Performance, Accessibility, Best Practices, and SEO.
+- **Strict Typing**: 100% TypeScript with zero implicit `any`.
+- **Responsive Fluid Design**: Typography and spacing scale dynamically via CSS `clamp()` and container queries from 320px mobile screens to 4K ultra-wide monitors.
+- **Zero FOUC (Flash of Unstyled Content)**: Pre-rendered layouts and font-display swap strategies ensure zero layout shifts (CLS < 0.05).
+
+---
+
+## 6. How to Hire Hyper Meridian Studio
+Ambitious founders and companies seeking high-impact web design and software engineering can engage with the studio via:
+- **Discovery Call**: Schedule a direct consultation with Shiva Yadav: https://cal.com/shivaydv/hypermeridianstudio
+- **Project Inquiry Form**: https://hypermeridianstudio.vercel.app/contact
+- **Direct Inquiries**: hypermeridianstudio@gmail.com

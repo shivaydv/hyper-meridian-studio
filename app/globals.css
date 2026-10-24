@@ -5,6 +5,7 @@
    ═══════════════════════════════════════════════════════════════════════ */
 
 @import "tailwindcss";
+@plugin "@tailwindcss/typography";
 
 /* ─── CSS Custom Properties ─────────────────────────────────────────── */
 :root {
@@ -537,3 +538,32 @@ body {
     display: none;
   }
 }
+
+/* ─── Blog & Editorial Minimal Styles ────────────────────────────────── */
+.minimal-blog-card {
+  position: relative;
+  cursor: pointer;
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1) !important;
+}
+
+.minimal-blog-card:hover {
+  border-color: rgba(0, 0, 0, 0.22) !important;
+  background-color: #fbfbfb !important;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.04);
+}
+
+.minimal-blog-card:hover .card-title {
+  color: var(--color-red) !important;
+}
+
+.minimal-blog-card:hover .minimal-read-link {
+  color: var(--color-red) !important;
+  transform: translateX(3px);
+}
+
+.related-item-link:hover span:first-child {
+  color: var(--color-red) !important;
+}
+
+

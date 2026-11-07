@@ -43,7 +43,7 @@
       "featured": true,
       "description": "Heritage palace & luxury sanctuary booking experience.",
       "liveUrl": "https://amar-mahal.vercel.app",
-      "hasCaseStudy": true,
+      "hasCaseStudy": false,
       "role": "Web Design & Development",
       "client": "Amar Mahal Palace",
       "gallery": [
@@ -81,7 +81,7 @@
       "featured": true,
       "description": "A modern digital presence for a leading dental clinic in Lucknow.",
       "liveUrl": "https://vance-clinic.vercel.app",
-      "hasCaseStudy": true,
+      "hasCaseStudy": false,
       "role": "Web Design & Development",
       "client": "Vance Clinic",
       "gallery": [
@@ -112,7 +112,7 @@
       "featured": true,
       "description": "Heavyweight 480GSM streetwear archive & drop storefront.",
       "liveUrl": "https://ultragenz.vercel.app",
-      "hasCaseStudy": true,
+      "hasCaseStudy": false,
       "role": "Headless E-Commerce & Art Direction",
       "client": "UltraGenZ"
     },
@@ -126,7 +126,7 @@
       "featured": true,
       "description": "Drone hardware, robotics kits & enterprise STEM lab portal.",
       "liveUrl": "https://vyomtics.com",
-      "hasCaseStudy": true,
+      "hasCaseStudy": false,
       "role": "Parametric Catalog & Enterprise Portal",
       "client": "Vyomtix NL Enterprises",
       "gallery": [
@@ -156,7 +156,7 @@
       "featured": false,
       "description": "Social proof engine and testimonial collection widgets.",
       "liveUrl": "https://endorsy.in",
-      "hasCaseStudy": true,
+      "hasCaseStudy": false,
       "role": "Product Design & Web Application",
       "client": "Endorsy Inc."
     },
@@ -171,7 +171,7 @@
       "featured": false,
       "description": "Motion-led lifestyle commerce flagship and high-conversion storefront.",
       "liveUrl": "https://ikutsi.in",
-      "hasCaseStudy": true,
+      "hasCaseStudy": false,
       "role": "Shopify Flagship & Motion Direction",
       "client": "Ikutsi"
     },
@@ -185,7 +185,7 @@
       "featured": false,
       "description": "Open-source technical interview workspace and interactive practice arena.",
       "liveUrl": "https://devaxioms.vercel.app",
-      "hasCaseStudy": true,
+      "hasCaseStudy": false,
       "role": "UI/UX & Interactive Coding Arena",
       "client": "Dev Axioms OSS"
     },
@@ -199,7 +199,7 @@
       "featured": false,
       "description": "Animated, production-ready UI component system for modern web products.",
       "liveUrl": "https://zedui.vercel.app",
-      "hasCaseStudy": true,
+      "hasCaseStudy": false,
       "role": "Component Engineering & Docs Site",
       "client": "Zed UI Core"
     }

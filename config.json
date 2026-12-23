@@ -103,6 +103,20 @@
       ]
     },
     {
+      "id": "apex-roofing",
+      "name": "Apex Roofing",
+      "category": "Home Services",
+      "categories": ["Home Services", "Landing Page"],
+      "image": "/projects/apex-roofing.jpg",
+      "year": "2026",
+      "featured": true,
+      "description": "Luxury roofing website with instant estimator, reviews and warranty upfront.",
+      "liveUrl": "https://apex-roofing-sample.vercel.app",
+      "hasCaseStudy": false,
+      "role": "Web Design & Development",
+      "client": "Apex Roofing & Co."
+    },
+    {
       "id": "ultragenz",
       "name": "UltraGenZ",
       "category": "E-Commerce",

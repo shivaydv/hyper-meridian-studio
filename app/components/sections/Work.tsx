@@ -304,7 +304,7 @@ export default function Work() {
               boxShadow: "0 4px 14px rgba(0,0,0,0.08)",
             }}
           >
-            <span>Explore All Projects (07)</span>
+            <span>Explore All Projects ({String(rawProjects.length).padStart(2, "0")})</span>
             <span 
               className="arrow-icon"
               style={{ 
